@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Email signatures · IEEE EMBS IIT</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#17263b;font:15px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:0 24px 50px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9dfe6}
+header img{width:255px;margin-left:-22px}header span,h3{font:bold 11px Arial;color:#00658a;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.4px;margin:20px 0 0;line-height:1.25}
+p{margin:5px 0 20px;color:#536277}
+article,.row{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.row{gap:12px}
+section,aside{border-radius:16px;background:white;border:1px solid #dee4ec;padding:24px}
+aside{position:sticky;top:18px;border-top:4px solid var(--accent,#762878)}
+h2{font-size:18px;line-height:1.3;margin:0 0 14px}
+h3{margin:0 0 12px}label{font-size:13px;font-weight:600;display:block;margin:10px 0}
+input,select{display:block;background:white;border:1px solid #b9c4d1;border-radius:7px;padding:10px;font:15px "Segoe UI",Arial;color:#182538;margin-top:4px;width:100%;min-width:0}
+button,.button{border:0;background:#00648b;color:white;border-radius:8px;font:600 14px "Segoe UI",Arial;padding:12px 16px;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{filter:brightness(.91)}
+#copy{width:100%;font-size:16px}
+.secondary{background:#eaf3f9;color:#005c80;padding:9px 14px}
+small,output{display:block;color:#536277;font-size:13px;margin-top:7px;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid #dfe5ec;margin:20px 0}
+#preview{padding:18px 0 24px;overflow-wrap:anywhere}
+a{color:#005f86}
+footer{margin-top:20px}
+summary{cursor:pointer;font-weight:600}
+li{padding:3px 0 3px 6px}li::marker{color:#762878;font-weight:700}
+ol{padding-left:18px}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:0 12px 32px}article{grid-template-columns:100%}section,aside{padding:18px}aside{position:static}header span{font-size:9px}header img{width:205px;margin-left:-18px}.row{display:block}}
+</style>
+<main>
+<header><img src="chapter.png" alt="IEEE EMBS IIT"><span>Chapter tools</span></header>
+<h1>Email signature generator</h1>
+<p>Choose a project, add your details and copy your signature into Gmail.</p>
+<article>
+<section>
+<h2>Project branding</h2>
+<label>Signature for
+<select id="preset"><option value="chapter">IEEE EMBS IIT · Chapter</option><option value="converge">CONVERGE 1.0</option><option value="custom">Other project</option></select></label>
+<div id="custom" hidden>
+<div class="row">
+<label>Project name<input id="project" maxlength="70" required placeholder="Project name"></label>
+<label>Accent colour<select id="accent"><option value="762878">EMBS purple</option><option value="00648B">IEEE blue</option><option value="A61E23">Crimson</option><option value="02675F">Teal</option><option value="263650">Navy</option></select></label>
+</div>
+<label>Approved logo URL (optional)<input id="url" type="url" maxlength="1000" placeholder="https://…/logo.png"></label>
+<small>Leave blank for the chapter logo. Use a permanent public HTTPS image link. Only load logos from sources you trust.</small>
+<button type="button" id="load" class="secondary" hidden>Load project logo</button>
+<output id="logoState"></output>
+</div>
+<button type="button" id="share" class="secondary">Copy project link</button>
+<output id="shared">Share the branding with your team. Sender details stay out of the link.</output>
+<input id="link" readonly hidden aria-label="Project link">
+<hr>
+<h2>Sender details</h2>
+<form id="editor">
+<label>Full name<input required name="person" maxlength="85" autocomplete="name" placeholder="Your name"></label>
+<label>Position<input required name="job" maxlength="85" placeholder="Your role"></label>
+<label>Email<input required type="email" name="mail" maxlength="150" autocomplete="email" placeholder="you@example.com"></label>
+<label>Phone (optional)<input type="tel" name="phone" maxlength="30" pattern="[+]?[0-9 ()\-]{5,29}" title="Use numbers, spaces, parentheses, hyphens and an optional leading +" autocomplete="tel" placeholder="+94 …"></label>
+</form>
+<small>The generator keeps your contact details in this tab.</small>
+</section>
+<aside><h3>Live preview</h3>
+<div id="preview">
+<div id="signature"><table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;text-align:left">
+<tr><td style="padding:0 0 2px;font:bold 20px/24px Arial,sans-serif;color:#181818"><span id="person"></span></td></tr>
+<tr><td id="position" style="padding:0 0 10px;font:bold 13px/18px Arial,sans-serif;color:#a61e23"><span id="job"></span><span id="title"></span></td></tr>
+<tr><td id="bar" style="border-left:3px solid #ab2125;padding:0 0 0 10px;font:13px/19px Arial,sans-serif">
+<a id="mail" style="color:#202020;text-decoration:none;overflow-wrap:anywhere"></a><span id="number"><br><a id="phone" style="color:#202020;text-decoration:none"></a></span>
+</td></tr>
+<tr><td style="padding:10px 0 5px;font:12px/17px Arial,sans-serif;color:#505050"><strong style="color:#333333">IEEE EMBS Student Branch Chapter</strong><br>Informatics Institute of Technology, Sri Lanka</td></tr>
+<tr><td><img id="logo" alt="IEEE EMBS IIT" width="274" src="chapter.png" style="display:block;max-width:100%;height:auto;border:0"></td></tr></table></div>
+</div>
+<button id="copy">Copy signature</button>
+<output id="status">Includes the logo and clickable contact details.</output>
+<hr>
+<a id="download" href="chapter.png" target="_blank" rel="noopener noreferrer">Open logo</a> &nbsp; · &nbsp; <button class="secondary" id="guide">Gmail instructions</button>
+</aside>
+</article>
+<footer><section id="gmail">
+<h2>Set up in Gmail on a computer</h2>
+<ol>
+<li>Check the preview and click <b>Copy signature</b>.</li>
+<li>In <a href="https://mail.google.com/mail/#settings/general" target="_blank" rel="noopener">Gmail settings</a>, find <b>General → Signature → Create new</b>. Use your project name and paste with Ctrl+V or ⌘V.</li>
+<li>Choose a default for new mail or use the pen icon in Compose to switch between projects.</li>
+<li>Click <b>Save Changes</b>. Send yourself a test and check the logo and contact links.</li>
+</ol>
+<details><summary>Logo missing after saving?</summary>Open the logo above and save the image. Remove the broken image in Gmail and use Insert image → Upload to add the saved file. <a href="https://support.google.com/mail/answer/8395?hl=en">Gmail Help</a></details>
+</section></footer>
+</main>
+<script src="app.js"></script>
+</html>
+
