@@ -2,15 +2,17 @@
 
 [Open the generator](https://ieee-embs-iit.github.io/signatures/) · [Open CONVERGE](https://ieee-embs-iit.github.io/signatures/#preset=converge)
 
-## Set up a new project
+## Project leads
 
-1. Select **Other project**, enter the approved name and choose an accent colour.
-2. Keep the chapter logo or paste a permanent, public HTTPS image URL and click **Load project logo**. Use approved artwork. Avoid expiring URLs, private files and URLs with access tokens.
-3. Use **Copy project link**. Test it in a private window before sharing. The link contains the project settings, including the logo URL if provided. It excludes sender fields. Recipients must explicitly load an external logo.
-4. Each sender enters their details and clicks **Copy signature**. Follow the Gmail instructions and send a test message.
+1. Choose **Other project**, enter the project name and choose an accent colour.
+2. Keep the chapter artwork or select an approved PNG, JPEG or WebP up to 5 MB. Click **Publish logo via portal**, sign in as a portal member and confirm the preview. This creates a public PNG in [signature-logos](https://github.com/IEEE-EMBS-IIT/signature-logos). The browser converts the artwork to PNG and omits the original filename. If sign-in closes the popup, click Publish again.
+3. Click **Copy project link**. Test it in a private window before sharing. The link includes project settings and the logo address, without sender fields.
+4. Each sender fills in their details and uses the copy button. Follow the Gmail instructions and send a test message.
 
-## Maintain the site
+## Connections
 
-GitHub Pages serves the root of main without a build. Keep published image paths stable because installed email signatures reference them. The original converge-signature site and logo are independent and should stay online.
+The portal chair manages GitHub and Google Sheets at the [connection page](https://embs-iit-portal.thevindusenanayake76.workers.dev/signatures/setup). Only public logo files go to GitHub. Never put tokens in this repository. External logos from legacy links need explicit loading.
 
-For a new logo, a maintainer can commit the approved PNG under logos/ with a unique filename, then use https://ieee-embs-iit.github.io/signatures/logos/filename.png in the generator after deployment. No JavaScript changes are needed. Share a new link when settings change. Existing installed signatures must be recopied to change their text or image URL.
+When Sheets is connected the generator records the project, name, role, email, optional phone, logo URL and Sri Lanka time before copying. It records a generation, not email delivery. Repeated saves create separate rows. Names and addresses are self-reported. An unavailable connection during setup leaves local copying available. A failed save after activation reports an error.
+
+Keep published logo paths stable for installed signatures. The earlier CONVERGE site is separate.

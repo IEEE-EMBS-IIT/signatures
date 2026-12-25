@@ -49,10 +49,20 @@ ol{padding-left:18px}
 <label>Project name<input id="project" maxlength="70" required placeholder="Project name"></label>
 <label>Accent colour<select id="accent"><option value="762878">EMBS purple</option><option value="00648B">IEEE blue</option><option value="A61E23">Crimson</option><option value="02675F">Teal</option><option value="263650">Navy</option></select></label>
 </div>
+<small id="uploadPending" hidden>Logo publishing is awaiting the GitHub connection. Existing logos still work.</small><div id="uploadArea" hidden><label>Project logo (optional, portal members only)<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp"></label>
+<small>PNG, JPEG or WebP up to 5 MB. Choose only artwork approved for public use. Leave blank for the chapter logo.</small>
+<div id="logoReview" hidden>
+<img id="candidate" alt="Selected logo preview" style="display:block;max-width:100%;max-height:110px;margin:12px auto">
+<small>Publishing makes this image public on the IEEE EMBS IIT GitHub organization. Your original file name is not included.</small>
+<button type="button" id="publish">Publish logo via portal</button>
+<button type="button" id="discard" class="secondary">Cancel</button>
+</div>
+<output id="uploadState" role="status"></output></div>
+<details id="legacy" open><summary>Use an existing image link</summary>
 <label>Approved logo URL (optional)<input id="url" type="url" maxlength="1000" placeholder="https://…/logo.png"></label>
 <small>Leave blank for the chapter logo. Use a permanent public HTTPS image link. Only load logos from sources you trust.</small>
 <button type="button" id="load" class="secondary" hidden>Load project logo</button>
-<output id="logoState"></output>
+</details><output id="logoState"></output>
 </div>
 <button type="button" id="share" class="secondary">Copy project link</button>
 <output id="shared">Share the branding with your team. Sender details stay out of the link.</output>
@@ -65,7 +75,7 @@ ol{padding-left:18px}
 <label>Email<input required type="email" name="mail" maxlength="150" autocomplete="email" placeholder="you@example.com"></label>
 <label>Phone (optional)<input type="tel" name="phone" maxlength="30" pattern="[+]?[0-9 ()\-]{5,29}" title="Use numbers, spaces, parentheses, hyphens and an optional leading +" autocomplete="tel" placeholder="+94 …"></label>
 </form>
-<small>The generator keeps your contact details in this tab.</small>
+<small>Project links never include your contact details.</small>
 </section>
 <aside><h3>Live preview</h3>
 <div id="preview">
@@ -78,7 +88,7 @@ ol{padding-left:18px}
 <tr><td style="padding:10px 0 5px;font:12px/17px Arial,sans-serif;color:#505050"><strong style="color:#333333">IEEE EMBS Student Branch Chapter</strong><br>Informatics Institute of Technology, Sri Lanka</td></tr>
 <tr><td><img id="logo" alt="IEEE EMBS IIT" width="274" src="chapter.png" style="display:block;max-width:100%;height:auto;border:0"></td></tr></table></div>
 </div>
-<button id="copy">Copy signature</button>
+<small id="copyInfo" style="margin-bottom:10px">Checking connections…</small><button id="copy">Save &amp; copy signature</button>
 <output id="status">Includes the logo and clickable contact details.</output>
 <hr>
 <a id="download" href="chapter.png" target="_blank" rel="noopener noreferrer">Open logo</a> &nbsp; · &nbsp; <button class="secondary" id="guide">Gmail instructions</button>
@@ -87,7 +97,7 @@ ol{padding-left:18px}
 <footer><section id="gmail">
 <h2>Set up in Gmail on a computer</h2>
 <ol>
-<li>Check the preview and click <b>Copy signature</b>.</li>
+<li>Check the preview and use the copy button below it.</li>
 <li>In <a href="https://mail.google.com/mail/#settings/general" target="_blank" rel="noopener">Gmail settings</a>, find <b>General → Signature → Create new</b>. Use your project name and paste with Ctrl+V or ⌘V.</li>
 <li>Choose a default for new mail or use the pen icon in Compose to switch between projects.</li>
 <li>Click <b>Save Changes</b>. Send yourself a test and check the logo and contact links.</li>
@@ -95,6 +105,11 @@ ol{padding-left:18px}
 <details><summary>Logo missing after saving?</summary>Open the logo above and save the image. Remove the broken image in Gmail and use Insert image → Upload to add the saved file. <a href="https://support.google.com/mail/answer/8395?hl=en">Gmail Help</a></details>
 </section></footer>
 </main>
-<script src="app.js"></script>
+<script src="upload.js"></script><script src="app.js"></script><script src="connections.js"></script>
 </html>
+
+
+
+
+
 

@@ -60,7 +60,32 @@ get('load').onclick=()=>{
  loadedURL=logoURL();brand();
  get('logoState').textContent='Loading image…';
 };
+function isHosted(value){
+ return /^https:\/\/raw\.githubusercontent\.com\/IEEE-EMBS-IIT\/signature-logos\/main\/logos\/[0-9a-f]{64}\.png$/.test(value);
+}
+let upload;
+function enableUploads(publishLogo){
+ get('uploadArea').hidden=false;
+ get('legacy').open=!!url.value&&!loadedURL;
+ upload=setupUpload(async blob=>{
+   if(!validateProject())throw Error('Check the project details first.');
+   const result=await publishLogo(blob);
+   const u=new URL(result);
+   if(u.protocol!=='https:' || u.host!=='raw.githubusercontent.com' ||
+      !u.pathname.startsWith('/IEEE-EMBS-IIT/') || u.username || u.password)
+     throw Error('The upload service returned an unexpected logo address.');
+   return u.href;
+ },hosted=>{
+   url.value=loadedURL=hosted;
+   url.setCustomValidity('');
+   brand();
+ });
+}
 function ready(out){
+ if(custom()&&upload?.pending()){
+   out.textContent='Publish or cancel the selected logo before continuing.';
+   return false;
+ }
  if(!validateProject())return false;
  if(logoURL()&&loadedURL!==logoURL()){
    out.textContent='Load the project logo first or clear its URL.';
@@ -94,7 +119,7 @@ function restore(){
    accent.value=fields.get('accent');
    if(!accent.value)accent.selectedIndex=0;
    url.value=(fields.get('logo')||'').slice(0,1000);
-   loadedURL='';url.setCustomValidity('');
+   loadedURL=isHosted(url.value)?url.value:'';url.setCustomValidity('');get('legacy').open=!!url.value&&!loadedURL;
  }
  brand();
 }
@@ -127,7 +152,7 @@ function clipboardHTML(){
 }
 get('copy').onclick=async()=>{
  for(const field of form.elements)field.value=field.value.trim();update();if(!form.reportValidity())return;
- const status=get('status');if(!ready(status))return;
+ const status=get('status');if(!ready(status)||get('copy').disabled)return;
  const selectPreview=()=>{
    const r=document.createRange(),s=getSelection();
    r.selectNodeContents(get('preview'));s.removeAllRanges();s.addRange(r);
@@ -135,6 +160,19 @@ get('copy').onclick=async()=>{
  try{
 
    const html=clipboardHTML(),plain=get('signature').innerText;
+
+   const controls=[...document.querySelectorAll('input,select,button')].filter(c=>!c.disabled);
+   controls.forEach(c=>c.disabled=true);
+   status.textContent='Saving signature…';
+   try{
+    await checkConnections();
+    if(loggingEnabled)await recordSignature();
+   }
+   catch(e){
+    status.textContent='Save not confirmed. '+(e.name==='Error'?e.message:'Check your connection and try again.');
+    return;
+   }finally{controls.forEach(c=>c.disabled=false)}
+   if(html!==clipboardHTML()){status.textContent='Saved. The preview changed before copying.';return}
    let copied=false;
    const write=e=>{
      e.clipboardData.setData('text/html',html);
@@ -149,11 +187,14 @@ get('copy').onclick=async()=>{
      'text/plain':new Blob([plain],{type:'text/plain'})
    })]);
    getSelection().removeAllRanges();
-   status.textContent='Signature and logo copied. Paste in Gmail with Ctrl+V or ⌘V.';
+   status.textContent=(loggingEnabled?'Saved. ':'')+'Signature and logo copied. Paste in Gmail with Ctrl+V or ⌘V.';
  }catch{
    selectPreview();
-   status.textContent='Press Ctrl+C (Mac ⌘C) to copy the selected signature and logo.';
+   status.textContent=(loggingEnabled?'Saved. ':'')+'Press Ctrl+C (Mac ⌘C) to copy the selected signature and logo.';
  }
 };
+
+
+
 
 
